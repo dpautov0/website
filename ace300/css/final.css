@@ -1,0 +1,59 @@
+/* ACE 300 final: exam pages and their printable version. Colours come from ../shared/site.css tokens. */
+.group-h .u-num, .unit .u-num { display: none; }
+/* list rows have no number column here */
+.row-num:empty { display: none; }
+.row:has(> .row-num:empty) { grid-template-columns: minmax(0, 1fr) auto; }
+.row:has(> .row-num:empty)::before { left: 16px !important; }
+.hero-actions:empty { display: none; }
+.archive-link { color: var(--dim); }
+
+/* the bar at the top of an exam */
+.xbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.xbar-ask { flex-basis: 100%; font-size: 15px; }
+.widget:has(> .xbar) { background: none; padding: 0; box-shadow: none; border: 0; }
+
+/* multiple choice: letters match the PDF */
+.k-mock .parts > .part.mc:only-child .opts, .k-exam .parts > .part.mc:only-child .opts { counter-reset: opt; }
+.k-mock .parts > .part.mc:only-child .opt, .k-exam .parts > .part.mc:only-child .opt { counter-increment: opt; }
+.k-mock .parts > .part.mc:only-child .opt::before, .k-exam .parts > .part.mc:only-child .opt::before { content: counter(opt, upper-alpha) ". "; color: var(--dim); font-weight: 600; }
+
+/* short in-question choices sit in a row */
+.k-mock .parts > .part.mc:not(:only-child) .opts, .k-exam .parts > .part.mc:not(:only-child) .opts { flex-direction: row; flex-wrap: wrap; }
+.k-mock .parts > .part.mc:not(:only-child) .opt, .k-exam .parts > .part.mc:not(:only-child) .opt { width: auto; flex: 0 1 auto; padding: 8px 14px; }
+
+/* ---------------------------------------------------------------- print */
+.px-body { background: #fff; color: #000; }
+#px { max-width: 7.3in; margin: 0 auto; font: 11pt/1.5 Inter, system-ui, sans-serif; color: #000; }
+#px p { margin: 0 0 7px; }
+.px-head { border-bottom: 1.5px solid #000; padding-bottom: 10px; margin-bottom: 14px; }
+.px-kicker { font-size: 9.5pt; color: #444; }
+#px h1 { font-size: 21pt; letter-spacing: -.02em; margin: 2px 0 8px; }
+#px h2 { font-size: 14pt; margin: 18px 0 8px; break-after: avoid; }
+.px-name { margin-top: 12px; }
+.px-name span { display: inline-block; width: 3.4in; border-bottom: 1px solid #000; }
+.px-src { font-weight: 600; font-size: 10pt; margin-bottom: 4px; break-after: avoid; }
+.px-mc { break-inside: avoid; margin: 0 0 18px; }
+.px-opts { margin: 4px 0 0; padding-left: 26px; display: grid; grid-template-columns: 1fr; gap: 3px; }
+.px-opts li::marker { font-weight: 600; }
+.px-opts li.on { font-weight: 700; }
+.px-body:not(.px-key) .px-wr { break-after: page; }
+.px-body:not(.px-key) .px-wr:last-child { break-after: auto; }
+.px-body:not(.px-key) .px-new { break-before: page; }
+.px-key .px-wr { margin: 0 0 26px; border-top: 1px solid #bbb; padding-top: 12px; }
+.px-key .px-wr > .px-q { color: #333; font-size: 10pt; }
+.px-h { font-weight: 600; font-size: 10pt; margin: 8px 0 4px; }
+.px-sol { border-left: 2.5px solid #999; padding-left: 12px; margin-top: 8px; }
+.px-quick { border-collapse: collapse; margin: 0 0 14px; font-size: 10pt; }
+.px-quick th, .px-quick td { border: 1px solid #888; padding: 4px 9px; text-align: center; }
+#px .tablewrap { margin: 6px 0 10px; background: none; border-radius: 0; box-shadow: none; overflow: visible; }
+#px .tablewrap table { width: auto; border-collapse: collapse; font-size: 10.5pt; }
+#px .tablewrap th, #px .tablewrap td { border: 1px solid #888; padding: 5px 14px; background: none; color: #000; text-align: center; }
+#px .fig { break-inside: avoid; margin: 8px 0; background: none; padding: 0; }
+#px .fig svg { max-width: 4in; }
+@page { size: letter; margin: .7in .6in; }
+
+/* number boxes share rows; formulas and choices take the full width */
+@media screen {
+  .k-mock .parts, .k-exam .parts { flex-direction: row; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+  .k-mock .part.mc, .k-exam .part.mc, .k-mock .part.expr, .k-exam .part.expr { flex: 1 0 100%; min-width: 0; }
+}

@@ -362,7 +362,8 @@
     if (!iso) return '';
     const ms = new Date(iso) - new Date();
     if (ms < -3 * 3600e3) return 'done';
-    const d = Math.ceil(ms / 86400e3);
+    const day = (t) => { const x = new Date(t); x.setHours(0, 0, 0, 0); return x; };
+    const d = Math.round((day(iso) - day(Date.now())) / 86400e3);          // calendar days, so the eve of an exam says tomorrow
     return d <= 0 ? 'today' : d === 1 ? 'tomorrow' : `in ${d} days`;
   }
   // a small progress ring (a check when complete)
